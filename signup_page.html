@@ -7,6 +7,24 @@
     body{
         text-align: center;
     }
+    #submit{
+        border: dashed rgb(83, 64, 41);
+        background-color: rgb(251, 203, 162);
+        border-radius: 4px;
+        font-family:"Georgia";
+    }
+    #new_pass{
+        font-family: "Georgia";
+    }
+    #con_new_pass{
+        font-family:"Gerogia";
+    }
+    #username{
+        font-family: "Georgia";
+    }
+    #submit:active{
+        transform: translateY(4px);
+    }
 </style>
 </head>
 
@@ -25,6 +43,7 @@
         <br>
         <div><input type="submit" value="Create Account" id="submit" style="color:rgb(0, 0, 0)"></div>
     </form>
+    <p>This sign up page currently doesn't save the usernames and password. Sorry for the inconvenience.</p>
     <script>
         const matchy= document.getElementById("match_the_passwords")
 
@@ -66,7 +85,7 @@
 
 
     <script>
-        document.getElementById("submit").onsubmit = (async function(stop_reload) {
+        document.getElementById("submit").onclick = (async function(stop_reload) {
             stop_reload.preventDefault();
             const submitted_username = document.getElementById("username").value.trim();
             const submitted_password = document.getElementById("new_pass").value;
