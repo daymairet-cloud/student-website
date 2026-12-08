@@ -44,13 +44,22 @@
         }
         #navbar li a.active {
             background-color: #0483aa;
-        }   
+        }  
+        #reset:active{
+            transform:translateY(4px);
+        }
+        #reset{
+            background-color: bisque;
+            position: absolute;
+        }
     </style>
 
 </head>
 <body>
     <p id="result"></p>
     <button id="calendary" onclick="clickCounter()" type="button">Cookie</button>
+    <br><br>
+    <button id="reset">Click to reset count</button>
               <!--navbar-->
     <ul id="navbar">
     <li><a  href="home_page.html">Home</a></li>
@@ -62,9 +71,7 @@
     <li><a href="">Profile</a></li>
     </ul> 
     <script>
-    const username = sessionStorage.getItem("inserted-username");
-    const message = `Welcome back ${username}!`;
-    document.getElementById("welcome").textContent = message;
+
     function clickCounter() {
         const x = document.getElementById("result");
         if (typeof(Storage) !== "undefined") {
@@ -78,7 +85,15 @@
             x.innerHTML = "Sorry, no Web storage support!";
         }
     }
-    
+    function erasescore() {
+    const hey = document.getElementById("reset");
+        hey.addEventListener("click", function(){
+            localStorage.clickcount = 0;
+            document.getElementById("result").innerHTML = "You have clicked the cookie 0 time(s)!";
+        });
+    }
+
+    erasescore();
     </script>
   
 </body>
