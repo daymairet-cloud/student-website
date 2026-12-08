@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<head>
+    <style>
+        body{
+            background-color: rgb(178, 155, 124)
+        }
+        #calendary{
+        text-align:center;
+        border: dotted 20px;
+        height: 250px;
+        border-radius: 2000px;
+        background-color: rgb(233, 198, 158);
+        }
+        #calendary{
+            width: 250px;
+        }
+        #calendary:active{
+            transform: TranslateY(9px);
+        }
+        #calendary:active{
+            height: 200px;
+            width:200px;
+            box-shadow: 0 8px 16px 0 rgba(1, 1, 1, 0.411)
+        }
+        /*nav bar*/
+        #navbar{
+            position:fixed;
+            bottom: 0;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: #333333;
+            display: flex;
+            width: 100%;
+        }
+        #navbar li a{
+            display: block;
+            color: white;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        #navbar li a:hover {
+            background-color: #111111;
+        }
+        #navbar li a.active {
+            background-color: #0483aa;
+        }   
+    </style>
+
+</head>
+<body>
+    <p id="result"></p>
+    <button id="calendary" onclick="clickCounter()" type="button">Cookie</button>
+              <!--navbar-->
+    <ul id="navbar">
+    <li><a  href="home_page.html">Home</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="classes.html">Classes</a></li>
+    <li><a href="">To-do list</a></li>
+    <li><a href="notepad.html">Notepad</a></li>
+    <li><a class="active" href="playground.html">Playground</a></li>
+    <li><a href="">Profile</a></li>
+    </ul> 
+    <script>
+    const username = sessionStorage.getItem("inserted-username");
+    const message = `Welcome back ${username}!`;
+    document.getElementById("welcome").textContent = message;
+    function clickCounter() {
+        const x = document.getElementById("result");
+        if (typeof(Storage) !== "undefined") {
+            if (localStorage.clickcount) {
+            localStorage.clickcount = Number(localStorage.clickcount)+20;
+            } else {
+            localStorage.clickcount = 1;
+            }
+            x.innerHTML = "You have clicked the cookie " + localStorage.clickcount + " time(s)!";
+        } else {
+            x.innerHTML = "Sorry, no Web storage support!";
+        }
+    }
+    
+    </script>
+  
+</body>

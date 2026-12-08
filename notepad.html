@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<head>
+       <!--navbar-->
+    <ul id="navbar">
+    <li><a href="home_page.html">Home</a></li>
+    <li><a href="calendar.html">Calendar</a></li>
+    <li><a href="classes.html">Classes</a></li>
+    <li><a href="">To-do list</a></li>
+    <li><a  class="active" href="notepad.html">Notepad</a></li>
+    <li><a href="playground.html">Playground</a></li>
+    <li><a href="">Profile</a></li>
+    </ul>
+    <title>Notepad</title>
+    
+    <style>
+         /*nav bar*/
+        #navbar{
+            position:fixed;
+            bottom: 0;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: #333333;
+            display: flex;
+            width: 100%;
+        }
+        #navbar li a{
+            display: block;
+            color: white;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        #navbar li a:hover {
+            background-color: #111111;
+        }
+        #navbar li a.active {
+            background-color: #0483aa;
+        }   
+        body{
+            display: flex;
+            height: 200px;
+            background-color: rgb(173, 214, 173);
+            background: linear-gradient(to bottom right, rgb(92, 151, 92), rgb(173, 214, 173));
+            
+        }
+        aside{
+            display:flex;
+            flex-direction:column;
+            position: sticky;
+            width: 25%;
+            overflow-wrap: break-word;
+        
+        }
+        main{
+            flex:1;
+            flex-direction:row;
+
+        }
+        #new-note-butt{
+            background-color:rgb(186, 186, 248);
+            border: 2px dotted rgb(13, 105, 27);
+            border-radius: 4px;
+            height: 40px;
+        }
+        #new-note-butt:hover{
+            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.503);
+        }
+        #new-note-butt:active {
+            transform: TranslateY(2px);
+        }
+        #oth-not-butt{
+            background-color:rgb(232, 186, 248);
+            border: 2px dotted rgb(13, 105, 27);
+            border-radius: 4px;
+            height: 40px;
+        }
+        #oth-not-butt:hover{
+            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.503);
+        }
+        #oth-not-butt:active {
+            transform: TranslateY(2px);
+        }
+        #save-note-butt{
+            background-color:rgb(248, 183, 183);
+            border: 2px dotted rgb(109, 145, 218);
+            border-radius: 4px;
+        }
+        #save-note-butt:hover{
+            box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.514);
+        }
+        #save-note-butt:active {
+            transform: TranslateY(4px);
+        }
+        #erase-all-butt{
+            background-color: rgb(109, 145, 218);
+            border-radius: 4px;
+            border: dotted 2px;
+        }
+        #erase-all-butt:hover{
+            box-shadow: 0 8px 16px 0 rgba(1, 1, 1, 0.627);
+        }
+        #erase-all-butt:active {
+            transform: TranslateY(4px);
+        }
+        h1{
+            text-align: center;
+        }
+        h3{
+            text-align:center;
+        }
+        h4{
+            text-align:center;
+        }
+        #note-text-bod{
+            text-align: left;
+        }
+        #not-tit{
+            text-align: center;
+            display:block;
+            margin: 0 auto;
+            font-weight: bold;
+            font-style: italic;
+        }
+        #clear-all{
+            background-color:rgb(175, 57, 57);
+            color:rgb(255, 255, 255);
+            border:dashed 2px rgb(45, 3, 3);
+            height: 40px;
+            border-radius: 4px;
+        }
+
+        #clear-all:hover{
+            box-shadow: 0 8px 16px 0 rgba(1, 1, 1, 0.462);
+        }
+        #clear-all:active {
+            transform: TranslateY(4px);
+        }
+
+        #close-note{
+            background-color:rgb(224, 224, 158);
+            color:rgb(0, 0, 0);
+            border:dotted 2px rgb(115, 121, 52);
+            height: 40px;
+            border-radius: 4px;
+        }
+
+        #close-note:hover{
+            box-shadow: 0 8px 16px 0 rgba(1, 1, 1, 0.462);
+        }
+        #close-note:active {
+            transform: TranslateY(4px);
+        }
+    </style>
+</head>
+<body>
+<aside>
+    <button id="new-note-butt">New Note</button>
+    <br>
+    <button id="clear-all">Clear All Notes</button>
+    <br>
+    <button id="close-note">Close Notes</button>
+    <br>
+    <button id="oth-not-butt"> Other Notes</button>
+    <ul id="note-list"></ul>
+</aside>
+<main>
+    <h1>NotePad</h1>
+    <h3> Title</h3>
+    <input type="text" id="not-tit" style="width: 40%" maxlength="20">
+    <br>
+    <h4>Notes</h4>
+    <div> <textarea style="width: 98%" id="note-text-bod"></textarea></div>
+    <button id="save-note-butt">Save</button>
+    <button id="erase-all-butt">Erase all</button>
+</main>
+<script>
+const save= document.getElementById("save-note-butt");
+const erase_all= document.getElementById("erase-all-butt");
+const note_title= document.getElementById("not-tit");
+const note_body= document.getElementById("note-text-bod");
+const other_notes= document.getElementById("oth-not-butt");
+const note_list = document.getElementById("note-list");
+const new_note= document.getElementById("new-note-butt");
+const close_note=document.getElementById("close-note");
+const xol = document.getElementById("note-list");
+const clear_all =document.getElementById("clear-all");
+
+erase_all.addEventListener("click", function() {
+    note_title.value="";note_body.value=""});
+new_note.addEventListener("click", function() {
+    note_title.value="";note_body.value=""});
+let note = [];
+
+
+
+let num_of_notes = Number(localStorage.getItem("num_of_notes")) || 0;
+
+save.addEventListener("click", function() {
+    num_of_notes++
+    const save_note={
+        title: note_title.value, body:note_body.value
+    };
+    note.push(save_note);
+    localStorage.setItem("f_title" + num_of_notes,save_note.title=note_title.value);
+    localStorage.setItem("space" + num_of_notes," <div> "); 
+    localStorage.setItem("f_note" + num_of_notes,save_note.body=note_body.value);
+    localStorage.setItem("num_of_notes", num_of_notes);
+    note_title.value = "";
+    note_body.value = "";
+    });
+other_notes.addEventListener("click", function() {
+    
+    xol.innerHTML = "";
+    for (let i = 1; i <= num_of_notes; i++) {
+        xol.innerHTML += "<b>" +"<i>" +localStorage.getItem("f_title" + i) + "</b>"+ "</i>" + localStorage.getItem("space" + i) + localStorage.getItem("f_note" + i) + "<br>"+ "<br>";  
+    } 
+});
+close_note.addEventListener("click", function(){
+    xol.innerHTML="";
+});
+clear_all.addEventListener("click", function(){
+    for (let i = 1; i <= num_of_notes; i++) {
+        localStorage.removeItem("f_title" + i) + localStorage.removeItem("space" + i) + localStorage.removeItem("f_note" + i);
+    }
+    localStorage.removeItem("num_of_notes");
+    num_of_notes = 0;
+    note = [];
+    xol.innerHTML = "";
+})
+</script>
+
+
+</body>

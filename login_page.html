@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<head>
+<style>
+    body{
+        background-color: rgb(163, 195, 252);
+        background: linear-gradient(to top , rgb(163, 195, 252), rgb(92, 51, 92));
+            
+    }
+    body username{
+        color: rgb(255, 179, 179);
+    }
+    h1{
+        text-align: center;
+        color: rgb(0, 82, 153);
+        text-shadow: 2px 2px 2px black;
+        font-family: "Courier New";
+    }
+    #submit{
+        background-color:rgb(131, 180, 224);
+        border: 2px dashed rgb(24, 59, 165);
+        border-radius: 2px ;
+        font-family: "Georgia";
+
+    }
+    #submit:hover{
+        box-shadow: 0 8px 16px 0 rgba(1, 1, 1, 0.305);
+    }
+    #submit:active{
+        transform: translateY(2px)
+    }
+    #username{
+        font-family: "Georgia";
+    }
+    #password{
+        font-family: "Georgia";
+    }
+    #usfo{
+        font-family: "Georgia";
+    }
+    #pafo{
+        font-family: "Georgia";
+    }
+    #shfo{
+        font-family: "Georgia";
+    }
+    #signup{
+        font-family: "Georgia";
+    }
+    #login{
+        text-align:center;
+    }
+</style>
+</head>
+
+<body>
+    <div><h1> Login Page</h1></div>
+    <form id="login">
+        <br>
+        <div id="usfo">Username<input type="text" id="username" required style="color: rgb(159, 86, 148);"></div>
+        <div id="pafo"> Password<input type="password" id="password" value="" required maxlength="20"></div>
+        <div id="shfo">Show Password<input type="checkbox" onclick="showPassword()"> </div>
+        <br>
+        <div><input type="submit" value="Login" id="submit" style="color:rgb(0, 0, 0)"></div>
+        <br>
+        <div id="signup" style="color: rgb(0, 82, 153);">Create account</div> 
+    </form>
+    <script>
+        function showPassword() {
+            var submitted_password = document.getElementById("password");
+            if (submitted_password.type === "password") {
+                submitted_password.type = "text";
+            } else {
+                submitted_password.type = "password";
+            }
+        }
+
+        document.getElementById("signup").addEventListener("click",function(){
+            window.location.href = "signup_page.html";
+        });
+    </script>
+    <script>
+        document.getElementById("login").onsubmit = (async function(stop_reload) {
+            stop_reload.preventDefault();
+            const submitted_username = document.getElementById("username").value.trim();
+            const submitted_password = document.getElementById("password").value;
+            const csv_text_form = await(await fetch("password_username.csv")).text();
+            const credentials = `${submitted_username},${submitted_password}`;
+            if (csv_text_form.includes(credentials)){
+                alert("Welcome back");
+                sessionStorage.setItem("inserted-username", submitted_username);
+                window.location.href = "home_page.html";
+            } else{
+                alert("Account not found, check username and or password or create account")
+            }
+        });
+
+
+    </script>    
+
+</body>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<head>
+<style>
+    body {
+        background-color: rgb(255, 182, 92)
+    } 
+    body{
+        text-align: center;
+    }
+</style>
+</head>
+
+
+
+<body>
+    <div><h1> Sign-Up Page</h1></div>
+    <form id="sign_in">
+        <br>
+        <div id="useform">Username <br> <input type="text" id="username" required ></div>
+        <div id="passform"> Password <br> <input type="password" id="new_pass" value="" required maxlength="20"></div>
+        <div id="confform"> Confirm Password <br><input type="password" id="con_new_pass" value="" required minlength="4" maxlength="20"></div>
+        <div id="match_the_passwords" style="color: red"></div>
+        <div id="shfo">Show Password <input type="checkbox" onclick="showPassword()"></div>
+  
+        <br>
+        <div><input type="submit" value="Create Account" id="submit" style="color:rgb(0, 0, 0)"></div>
+    </form>
+    <script>
+        const matchy= document.getElementById("match_the_passwords")
+
+        function matchpasswords(){
+            const ogpass= document.getElementById("new_pass").value;
+            const conogpass=document.getElementById("con_new_pass").value;
+            if (ogpass!==conogpass){
+                matchy.textContent=("Passwords do not match")
+            } else {
+                matchy.textContent=("")
+            }
+
+        }
+        document.getElementById("new_pass").addEventListener("input", matchpasswords);
+        document.getElementById("con_new_pass").addEventListener("input", matchpasswords);
+
+    
+
+        
+
+    </script>
+    <script>
+        function showPassword() {
+            var submitted_password = document.getElementById("new_pass");
+            var confirm_submitted_password = document.getElementById("con_new_pass");
+            if (submitted_password.type === "password") {
+                submitted_password.type = "text";
+                confirm_submitted_password.type = "text";
+            } else {
+                submitted_password.type = "password";
+                confirm_submitted_password.type = "password";
+            }
+        }
+
+
+
+       
+    </script>
+
+
+    <script>
+        document.getElementById("submit").onsubmit = (async function(stop_reload) {
+            stop_reload.preventDefault();
+            const submitted_username = document.getElementById("username").value.trim();
+            const submitted_password = document.getElementById("new_pass").value;
+            const csv_text_form = await(await fetch("password_username.csv")).text();
+            const credentials = `${submitted_username},${submitted_password}`;
+            if (csv_text_form.includes(credentials)){
+                alert("Username already in the system, choose another one");
+            } else{
+                window.location.href = "login_page.html";
+                alert("Welcome, Log-in to enter to your account")
+                
+            }
+        });
+
+
+    </script>    
+
+</body>
