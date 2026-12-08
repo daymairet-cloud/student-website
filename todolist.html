@@ -8,6 +8,29 @@
 </head>
 
 <style>
+ /*nav bar*/
+        #navbar{
+            position:fixed;
+            bottom: 0;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: #333333;
+            display: flex;
+            width: 100%;
+        }
+        #navbar li a{
+            display: block;
+            color: white;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        #navbar li a:hover {
+            background-color: #111111;
+        }
+        #navbar li a.active {
+            background-color: #0483aa;
+        }   
 header {
     text-align: center;
     font-size: 40px;
@@ -17,11 +40,34 @@ header {
 button {
     margin-bottom: 10px;
 }
-
+body{
+    background-color:#76c4dc;
+}
+#rug{
+    background-color:white;
+}
+#sus{
+    background-color:white;
+}
+#tut{
+    background-color:white;
+}
+#nut{
+    background-color:white;
+}
 </style>
 
 
 <body>
+<ul id="navbar">
+    <li><a href="home_page.html">Home</a></li>
+    <li><a  class="active" href="calendar.html">Calendar</a></li>
+    <li><a href="classes.html">Classes</a></li>
+    <li><a href="todolist.html">To-do list</a></li>
+    <li><a  href="notepad.html">Notepad</a></li>
+    <li><a href="playground.html">Playground</a></li>
+    <li><a href="">Profile</a></li>
+</ul>
 
     <script>
 
@@ -198,19 +244,19 @@ button {
 
         <tr>
 
-            <th style="width: 10%">
+            <th id="rug" style="width: 10%">
                 Urg
             </th>
 
-            <th style="width: 15%">
+            <th id="sus" style="width: 15%">
                 Subject
             </th>
 
-            <th style="width: 25%"> 
+            <th id="tut" style="width: 25%"> 
                 Title
             </th>
 
-            <th style="width: 25%">
+            <th id="nut" style="width: 25%">
                 Note
             </th>
 
