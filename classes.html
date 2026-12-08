@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+ <head>
+<style>
+/*nav bar*/
+  #navbar{
+    position:fixed;
+    bottom: 0;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #333333;
+    display: flex;
+    width: 100%;
+  }
+  #navbar li a{
+    display: block;
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+  }
+  #navbar li a:hover {
+    background-color: #111111;
+  }
+  #navbar li a.active {
+   background-color: #0483aa;
+  } 
+  body {
+    background-color:bisque
+  }
+  h1 {
+    text-align: center;
+    color:brown
+  }
+  .container {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    background-color: rgb(221, 215, 200);
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .container div {
+    background-color: #f1f1f1;
+    padding: 10px;
+    font-size: 30px;
+    text-align: center;
+  }
+  #first-class{
+    font-size: 14px;
+  }
+  #second-class{
+    font-size: 14px;
+  }
+  #third-class{
+    font-size: 14px;
+  }
+  #fourth-class{
+    font-size: 14px;
+  }
+  #fifth-class{
+    font-size: 14px;
+  }
+  #sixth-class{
+    font-size: 14px;
+  }
+</style>
+
+</head>
+<body>
+<ul id="navbar">
+    <li><a href="home_page.html">Home</a></li>
+    <li><a   href="calendar.html">Calendar</a></li>
+    <li><a class="active" href="classes.html">Classes</a></li>
+    <li><a href="">To-do list</a></li>
+    <li><a  href="notepad.html">Notepad</a></li>
+    <li><a href="playground.html">Playground</a></li>
+    <li><a href="">Profile</a></li>
+</ul>
+<h1>Classes</h1>
+<p>click the info to close the class, if the class closes when uploading the file click the button</p>
+<div class="container">
+  <button id="op-first"  onclick=" showClasses1()">Class 1</button>
+  <div id="first-class"  onclick="hideClasses1()">info<span><form action="/action_page.php"><input type="file" id="uploaded-file" name="filename"></form></span></div>
+  <ul></ul>
+  <button id="op-second"  onclick=" showClasses2()">Class 2</button>
+  <div id="second-class"  onclick="hideClasses2()">info <span><form action="/action_page.php"><input type="file" id="uploaded-file" name="filename"></form></span></div>
+  <ul></ul>
+  <button id="op-third"  onclick=" showClasses3()">Class 3</button>
+  <div id="third-class"  onclick="hideClasses3()">info <span><form action="/action_page.php"><input type="file" id="uploaded-file" name="filename"></form></span></div>  
+ 
+  <ul></ul>
+  <button id="op-fourth"  onclick=" showClasses4()">Class 4</button>
+  <div id="fourth-class"  onclick="hideClasses4()" >info <span><form action="/action_page.php"><input type="file" id="uploaded-file" name="filename"></form></span></div>
+ 
+  <ul></ul>
+  <button id="op-fifth"  onclick="showClasses5()">Class 5</button>
+  <div id="fifth-class"  onclick="hideClasses5()" >info <span><form action="/action_page.php"><input type="file" id="uploaded-file" name="filename"></form></span></div>
+  
+  <ul></ul>
+  <button id="op-sixth"  onclick=" showClasses6()">Class 6</button>
+  <div id="sixth-class"  onclick="hideClasses6()">info <span><form action="/action_page.php"><input type="file" id="uploaded-file" name="filename"></form></span></div>
+
+  
+</div>
+<button id="hideall" onclick="hideClasses()" >hide all classes</button>
+<button id="showall" onclick="showClasses()" >Show all classes</button>
+
+
+
+
+
+
+<script>
+function hideClasses(){
+  document.getElementById("first-class").style.visibility="hidden";
+  document.getElementById("second-class").style.visibility="hidden";
+  document.getElementById("third-class").style.visibility="hidden";
+  document.getElementById("fourth-class").style.visibility="hidden";
+  document.getElementById("fifth-class").style.visibility="hidden";
+  document.getElementById("sixth-class").style.visibility="hidden";
+}
+
+function hideClasses1() {
+  document.getElementById("first-class").style.visibility="hidden";
+}
+
+function hideClasses2() {
+  document.getElementById("second-class").style.visibility="hidden";
+
+}
+function hideClasses3() {
+  document.getElementById("third-class").style.visibility="hidden";
+}
+function hideClasses4() {
+  document.getElementById("fourth-class").style.visibility="hidden";
+}
+function hideClasses5() {
+  document.getElementById("fifth-class").style.visibility="hidden";
+}
+function hideClasses6() {
+  document.getElementById("sixth-class").style.visibility="hidden";
+}
+
+
+function showClasses() {
+  document.getElementById("first-class").style.visibility = "visible";
+  document.getElementById("second-class").style.visibility = "visible";
+  document.getElementById("third-class").style.visibility = "visible";
+  document.getElementById("fourth-class").style.visibility = "visible";
+  document.getElementById("fifth-class").style.visibility = "visible";
+  document.getElementById("sixth-class").style.visibility = "visible";
+}
+
+function showClasses1() {
+  document.getElementById("first-class").style.visibility = "visible";
+}
+function showClasses2() {
+  document.getElementById("second-class").style.visibility = "visible";
+}
+function showClasses3() {
+  document.getElementById("third-class").style.visibility = "visible";
+}
+function showClasses4() {
+  document.getElementById("fourth-class").style.visibility = "visible";
+}
+function showClasses5() {
+  document.getElementById("fifth-class").style.visibility = "visible";
+}function showClasses6() {
+  document.getElementById("sixth-class").style.visibility = "visible";
+}
+
+</script>
+
+</body>
