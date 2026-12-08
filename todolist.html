@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Awesome Website Thing</title>
+</head>
+
+<style>
+header {
+    text-align: center;
+    font-size: 40px;
+    color:black;
+}
+
+button {
+    margin-bottom: 10px;
+}
+
+</style>
+
+
+<body>
+
+    <script>
+
+        function conceal(thing) {
+            document.getElementById(thing).style.display="none";
+        }
+
+        function reveal(thing) {
+            document.getElementById(thing).style.display="block";
+        }
+
+    </script>
+
+
+    <header style="text-align: center;"> 
+        To Do List
+    </header>
+
+    <button type="button" onclick="reveal('add'); reveal('hideAdd'); conceal('remove'); conceal('hideRemove')">
+        Add List Item
+    </button> <br>
+
+    <button type="button" onclick="reveal('remove'); reveal('hideRemove'); conceal('add'); conceal('hideAdd')">
+        Remove List Item
+    </button>
+
+
+
+    <style>
+        label {
+    line-height: 1.6;
+    }
+
+        input {
+            margin-bottom: 10px;
+    }
+    </style>
+
+    <!-- Form ----------------------------------- -->
+    <form id="add" onsubmit="addtolist(event)" hidden>
+        
+
+
+        <label for="urg">Urgency: </label> <br>
+        <input type="text" id="urg" name="urg" value=""> <br>
+        
+        <label for="sub"> Subject </label> <br>
+        <input type="text" id="sub" name="sub" value=""> <br>
+
+        <label for="tit"> Title </label> <br>
+        <input type="text" id="tit" name="tit" value=""> <br>
+
+        <label for="not"> Note </label> <br>
+        <input type="text" id="not" name="not" value=""> <br>
+
+        <label for="color"> Background Color </label> <br>
+        <input type="color" id="color" value="white"> <br>
+
+        <label for="fontColor"> Font Color </label> <br>
+        <input type="color" id="fontColor" value="black"> <br>
+
+        <input type="submit" value="Submit">
+
+    </form> <br>
+
+    <!-- Button -----------------------------------  -->
+    <button id="hideAdd" type="button" onclick="conceal('add'); conceal('hideAdd')" hidden>
+        hide
+    </button>
+
+
+    <!-- REMOVE =============================================== -->
+    <form id="remove" onsubmit="deleteItem(event)" hidden>
+
+        <label for="deleteNum"> Remove Item (Enter row number) </label> <br>
+        <input type="text" id="deleteNum"> <br>
+        <label for="deleteNum" id="deletenote" hidden> You can't delete 0, you'd delete the header (the part that says "Subject" and stuff)</label> <br>
+        <input type="submit"> <br>
+
+    </form> <br>
+
+    <button type="button" id="hideRemove" onclick="conceal('remove'); conceal('hideRemove')" hidden>
+        Hide
+    </button> <br>
+
+    <script>
+
+
+        function deleteItem(event) {
+
+            event.preventDefault();
+
+            var rem = document.getElementById("deleteNum").value;
+
+            var table = document.getElementById("list");
+
+            if (rem == 0) {
+
+                document.getElementById("deletenote").style.display='block';
+
+            } else {            
+
+                document.getElementById("deletenote").style.display='none'
+                var row = table.deleteRow(+rem);
+
+            }
+        }
+
+
+    </script>
+
+
+
+
+
+
+<!--  TABLE----------------------------------- -->
+
+    <style>
+        table, th, tr, td {
+            border: 1px solid black;
+            border-collapse: collapse
+            
+        }
+    </style>
+    
+    <script>
+
+        function addtolist(event) {
+            event.preventDefault();
+            var urg = document.getElementById("urg").value;
+            var sub = document.getElementById("sub").value;
+            var tit = document.getElementById("tit").value;
+            var color = document.getElementById("color").value;
+            var fontColor = document.getElementById("fontColor").value;
+            var not = document.getElementById("not").value;
+
+
+            var table = document.getElementById("list");
+            var row = table.insertRow(-1);
+
+            var cell1 = row.insertCell(0);
+            var cell2 = row.insertCell(1);
+            var cell3 = row.insertCell(2);
+            var cell4 = row.insertCell(3);
+
+
+            cell1.textContent = urg;
+            cell2.textContent = sub;
+            cell3.textContent = tit;
+            cell4.textContent = not;
+
+            cell1.style.backgroundColor = color;
+            cell2.style.backgroundColor = color;
+            cell3.style.backgroundColor = color;
+            cell4.style.backgroundColor = color;
+
+            cell1.style.color = fontColor;
+            cell2.style.color = fontColor;
+            cell3.style.color = fontColor;
+            cell4.style.color = fontColor;
+
+            document.getElementById("add").reset();
+
+        }
+
+
+    </script>
+
+    <br>
+
+<!--  TABLE----------------------------------- -->
+    <table id="list" style="width: 100%;">
+
+        <tr>
+
+            <th style="width: 10%">
+                Urg
+            </th>
+
+            <th style="width: 15%">
+                Subject
+            </th>
+
+            <th style="width: 25%"> 
+                Title
+            </th>
+
+            <th style="width: 25%">
+                Note
+            </th>
+
+        </tr>
+
+
+    </table> <br>
+
+    <button type="button" onclick="reveal('ughhhhh'); reveal('itried')"> Save Table! </button> <br>
+    <p id="ughhhhh" hidden> hey man, i tried for like, an hour and a half to program it. idk man just screenshot it</p> <br>
+
+
+    
+</body>
+</html>
